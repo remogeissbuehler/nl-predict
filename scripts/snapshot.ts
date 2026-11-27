@@ -1,5 +1,5 @@
 /**
- * Fetches the Season's Regular Season Games from the SIHF data API and writes the snapshot file.
+ * Fetches the Season's Regular Season Games from the SIHF Game Center schedule export and writes the snapshot file.
  *
  *   npm run snapshot                          current Season → data/games.json
  *   npm run snapshot -- --season 2025         the 2025/26 Season
@@ -7,44 +7,26 @@
  */
 import { readFile, rename, writeFile } from "node:fs/promises";
 import { parseArgs } from "node:util";
-import { setTimeout as sleep } from "node:timers/promises";
-import { buildSnapshot, snapshotChanged, type FetchDay } from "../src/snapshot/buildSnapshot.ts";
+import { buildSnapshot, snapshotChanged } from "../src/snapshot/buildSnapshot.ts";
 import type { Snapshot } from "../src/domain/types.ts";
 import { seasonFor, seasonLabel } from "../src/domain/season.ts";
 
-const API = "https://data.sihf.ch/Statistic/api/cms/cache300";
-const USER_AGENT = "nl-predict/0.1 (+https://github.com/andyscanzio/nl-predict; National League standings projection)";
-const DELAY_MS = 400;
+const EXPORT = "https://www.sihf.ch/umbraco/GameCenter/League/ExportSchedule";
+const USER_AGENT = "nl-predict/0.1 (National League standings projection)";
 
-function sihfFetchDay(season: number): FetchDay {
-  let requests = 0;
-  return async ({ phase, date }) => {
-    if (requests++ > 0) await sleep(DELAY_MS);
-    // Filter order is Season, Region, Phase, Date; the API names a Season by its ending year.
-    const filterQuery = [String(season + 1), ...(phase ? ["all", phase] : []), ...(date ? [date] : [])].join("/");
-    const params = new URLSearchParams({
-      alias: "results",
-      searchQuery: "1//1",
-      filterQuery,
-      orderBy: "gameLocalTime",
-      orderByDescending: "false",
-      take: "200",
-      filterBy: "Season,Region,Phase,Date",
-      callback: "externalStatisticsCallback",
-      skip: "-1",
-      language: "de",
-    });
-    const response = await fetch(`${API}?${params}`, { headers: { "User-Agent": USER_AGENT } });
-    if (!response.ok) throw new Error(`SIHF ${filterQuery}: HTTP ${response.status}`);
-    const body = await response.text();
-    // The API answers with JSONP: externalStatisticsCallback({...});
-    const json = body.slice(body.indexOf("(") + 1, body.lastIndexOf(")"));
-    try {
-      return JSON.parse(json);
-    } catch {
-      throw new Error(`SIHF ${filterQuery}: response is not JSONP: ${body.slice(0, 200)}`);
-    }
-  };
+/** The schedule export of one Season (all phases, National League only), as CSV text. */
+async function fetchScheduleCsv(season: number): Promise<string> {
+  const params = new URLSearchParams({
+    leagueId: "1",
+    regionId: "1",
+    format: "Csv",
+    languageCode: "de-CH",
+    // The export names a Season by its ending year.
+    season: String(season + 1),
+  });
+  const response = await fetch(`${EXPORT}?${params}`, { headers: { "User-Agent": USER_AGENT } });
+  if (!response.ok) throw new Error(`SIHF schedule export for ${seasonLabel(season)}: HTTP ${response.status}`);
+  return response.text();
 }
 
 async function readPreviousSnapshot(path: string): Promise<Snapshot | null> {
@@ -68,7 +50,8 @@ if (!Number.isInteger(season)) throw new Error(`--season must be the Season's st
 
 console.log(`Fetching Season ${seasonLabel(season)}…`);
 const previous = await readPreviousSnapshot(values.out);
-const snapshot = await buildSnapshot(sihfFetchDay(season), previous, now);
+const { snapshot, unknownStatuses } = buildSnapshot(await fetchScheduleCsv(season), now);
+for (const { gameId, status } of unknownStatuses) console.warn(`Game ${gameId} has unknown status ${JSON.stringify(status)}; left without a result.`);
 if (snapshot.season !== season) throw new Error(`asked SIHF for Season ${season} but got ${snapshot.season}`);
 
 // Leave the file untouched when only the snapshot time would change, so a scheduled run with no news commits nothing.

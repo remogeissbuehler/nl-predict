@@ -1,77 +1,30 @@
-import { swissCalendarDay } from "../domain/swissDay.ts";
-import type { Game, Snapshot, Team, TeamId } from "../domain/types.ts";
-import {
-  matchDaySortKey,
-  readGames,
-  readMatchDays,
-  readRegularSeasonPhase,
-  readSeason,
-} from "./sihfResponse.ts";
-
-/** Narrows a request for one Season: no phase gives the Season overview, a date (DD.MM.YYYY) gives one match day. */
-export interface SihfQuery {
-  phase?: string;
-  date?: string;
-}
+import type { Snapshot } from "../domain/types.ts";
+import { readScheduleCsv } from "./sihfCsv.ts";
 
 /**
- * Fetches one SIHF `results` response, already bound to a Season: the Season overview, the
- * Regular Season's date list, or one match day, depending on the query. The snapshot's only I/O.
+ * Builds a snapshot of the Season's Regular Season Games from the SIHF schedule export, which lists the whole Season in
+ * one response. The export is authoritative: a Game it no longer lists drops out of the snapshot. Any unexpected
+ * content throws, producing no snapshot. `unknownStatuses` lists Games left without a result because of a status the
+ * reader doesn't know, for the caller to report.
  */
-export type FetchDay = (query: SihfQuery) => Promise<unknown>;
-
-/** Match days this recent, counted back from the previous refresh or now, are re-fetched; older ones are settled. */
-const RECENT_DAYS = 7;
-const DAY_MS = 24 * 60 * 60 * 1000;
-
-/** The match day (DD.MM.YYYY) of an instant: the Swiss calendar day, in the SIHF response's own date format. */
-function matchDayAt(time: number): string {
-  const [year, month, day] = swissCalendarDay(time).split("-");
-  return `${day}.${month}.${year}`;
-}
-
-/**
- * Builds a snapshot of the Season's Regular Season Games, merged into the previous snapshot of the same Season.
- * It always re-reads the Season's date list, re-fetches the match days of the last seven days (counted from the
- * previous snapshot instead, if refreshes lapsed) and fetches any match day the previous snapshot has no Games on;
- * older match days are left alone. Games are keyed by id and a fetched listing replaces the previous one, so a Game
- * rescheduled onto a fetched match day appears once, on its new date. Any unexpected response rejects, producing no
- * snapshot.
- */
-export async function buildSnapshot(
-  fetchDay: FetchDay,
-  previousSnapshot: Snapshot | null,
+export function buildSnapshot(
+  scheduleCsv: string,
   now: Date,
-): Promise<Snapshot> {
-  const seasonResponse = await fetchDay({});
-  const season = readSeason(seasonResponse);
-  const phase = readRegularSeasonPhase(seasonResponse);
-  const matchDays = readMatchDays(await fetchDay({ phase }));
-
-  const previous = previousSnapshot?.season === season ? previousSnapshot : null;
-  const games = new Map<string, Game>(previous?.games.map((game) => [game.id, game]));
-  const teams = new Map<TeamId, Team>(previous?.teams.map((team) => [team.id, team]));
-
-  const knownDays = new Set(previous?.games.map((game) => matchDayAt(Date.parse(game.startsAt))));
-  const lastRefresh = Math.min(now.getTime(), Date.parse(previous?.snapshotAt ?? now.toISOString()));
-  const recentFrom = matchDaySortKey(matchDayAt(lastRefresh - RECENT_DAYS * DAY_MS));
-  const today = matchDaySortKey(matchDayAt(now.getTime()));
-  const isRecent = (date: string) => matchDaySortKey(date) >= recentFrom && matchDaySortKey(date) <= today;
-
-  for (const date of matchDays.filter((date) => !knownDays.has(date) || isRecent(date))) {
-    const day = readGames(await fetchDay({ phase, date }));
-    // Fetched listings replace previous ones, and match days come in date order, so the latest listing wins.
-    for (const game of day.games) games.set(game.id, game);
-    for (const team of day.teams) teams.set(team.id, team);
+): { snapshot: Snapshot; unknownStatuses: { gameId: string; status: string }[] } {
+  const { season, games, teams, unknownStatuses } = readScheduleCsv(scheduleCsv);
+  const ids = new Set<string>();
+  for (const game of games) {
+    if (ids.has(game.id)) throw new Error(`game ${game.id} is listed twice`);
+    ids.add(game.id);
   }
-
   return {
-    season,
-    snapshotAt: now.toISOString(),
-    teams: [...teams.values()].sort((a, b) => a.name.localeCompare(b.name)),
-    games: [...games.values()].sort(
-      (a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt) || a.id.localeCompare(b.id),
-    ),
+    snapshot: {
+      season,
+      snapshotAt: now.toISOString(),
+      teams: [...teams].sort((a, b) => a.name.localeCompare(b.name)),
+      games: [...games].sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt) || a.id.localeCompare(b.id)),
+    },
+    unknownStatuses,
   };
 }
 

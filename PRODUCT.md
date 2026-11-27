@@ -21,7 +21,7 @@ NL Predict projects the final Regular Season table of the Swiss ice hockey Natio
 
 ## Operating Context
 
-- A static site on GitHub Pages: https://andyscanzio.github.io/nl-predict/. A scheduled GitHub Action refreshes `data/games.json` from the unofficial SIHF data API at about 23:00 and 07:00 Swiss time, so results show up the night of a Game or the next morning.
+- A static site on GitHub Pages: https://andyscanzio.github.io/nl-predict/. A scheduled GitHub Action refreshes `data/games.json` from the SIHF Game Center schedule export at about 23:00 and 07:00 Swiss time, so results show up the night of a Game or the next morning.
 - The browser projects the live table from the snapshot. Projection History is precomputed at build time because replaying the Season is too slow on phones.
 - Page sections: Headline, Projected Table, team detail with Rank Distribution and history charts, Projected Bracket, Upcoming Games with what-if results, Current Table, model explanation.
 - Domain vocabulary is fixed in `CONTEXT.md` (Game, Played/Remaining/Upcoming Game, Cut Line, Projected Table, Projected Rank, Headline and so on); UI copy uses those terms and avoids the listed _Avoid_ words.
@@ -33,7 +33,7 @@ NL Predict projects the final Regular Season table of the Swiss ice hockey Natio
 - English only. No German, French or Italian versions planned.
 - Phone-first: the phone layout leads, and desktop extends it.
 - No club or league branding: teams are shown by name only, with no club logos or National League/SIHF marks.
-- Not affiliated with the National League or the SIHF; data comes from the unofficial SIHF API.
+- Not affiliated with the National League or the SIHF; data comes from the SIHF Game Center schedule export.
 
 ## Brand Commitments
 

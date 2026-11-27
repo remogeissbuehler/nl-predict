@@ -32,7 +32,7 @@ The exact terms are defined in [CONTEXT.md](CONTEXT.md); the design decisions be
 
 ## How it works
 
-- **Data.** The only source for results is the unofficial SIHF data API, which a browser cannot call directly (no CORS). A scheduled GitHub Action fetches the Season into [`data/games.json`](data/games.json) and commits it ([ADR 0001](docs/adr/0001-build-time-data-snapshot.md)).
+- **Data.** Results come from the SIHF Game Center schedule export (one CSV per Season), which a browser cannot fetch directly (no CORS). A scheduled GitHub Action fetches the Season into [`data/games.json`](data/games.json) and commits it ([ADR 0001](docs/adr/0001-build-time-data-snapshot.md)).
 - **Projection.** The page is static. It loads the snapshot and projects the live table in the browser.
 - **Projection History.** Replaying the Season for the history charts is too slow for phones, so it is computed during the Vite build and shipped as precomputed data ([ADR 0003](docs/adr/0003-projection-history-recomputed-at-build-time.md)). It is cached in `.cache/` in dev.
 
@@ -69,7 +69,7 @@ npm run study:matchup                     # Matchup Model shrinkage variants (le
 
 ```
 src/domain/     projection models, Season Simulation, Back-Test, tables
-src/snapshot/   turning SIHF API responses into a snapshot
+src/snapshot/   turning the SIHF schedule export into a snapshot
 src/ui/         Preact page
 scripts/        snapshot, backtest and study CLIs, build-time Projection History plugin
 data/           the committed Games snapshot
@@ -92,6 +92,6 @@ Visits are counted with [GoatCounter](https://www.goatcounter.com/), without coo
 
 ## Disclaimer
 
-A hobby project, not affiliated with the National League or the SIHF. Results data comes from the unofficial SIHF data API.
+A hobby project, not affiliated with the National League or the SIHF. Results data comes from the SIHF Game Center schedule export.
 
 The code is released under the [MIT License](LICENSE). The Games data in `data/` comes from SIHF and is not covered by it.
