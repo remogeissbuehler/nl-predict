@@ -39,7 +39,7 @@ NL Predict projects the final Regular Season table of the Swiss ice hockey Natio
 
 - Name: **NL Predict** (wordmark currently "NL ● Predict").
 - Voice: precise and plain, following `CONTEXT.md` terminology; claims about chances are probabilistic, never certain.
-- A hobby project, independent and free. Visits are counted with cookieless GoatCounter only.
+- A hobby project, independent and free. Visits are not tracked.
 
 ## Evidence on Hand
 

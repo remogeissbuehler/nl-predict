@@ -37,10 +37,10 @@ jobs:
       group: refresh
       cancel-in-progress: false
     runs-on: ubuntu-latest
-    # The snapshot is pushed with a write deploy key, the only actor allowed past the ruleset that requires the
-    # test check on main, so the job's own token needs no write access.
+    # The job's own token pushes the snapshot, so it needs write access. This fork has no ruleset guarding main,
+    # so no deploy key is needed.
     permissions:
-      contents: read
+      contents: write
     outputs:
       changed: ${{ steps.commit.outputs.changed }}
     steps:
@@ -48,7 +48,6 @@ jobs:
         with:
           # Full history, so the rebase before pushing works even if main moved meanwhile.
           fetch-depth: 0
-          ssh-key: ${{ secrets.SNAPSHOT_DEPLOY_KEY }}
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -67,8 +66,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/games.json
-          # Unlike the job's own token, a deploy key push starts workflows; [skip ci] stops it redeploying, since
-          # the deploy job below already does.
+          # A push with the job's own token starts no workflows anyway; [skip ci] is kept as a guard against a
+          # redeploy, since the deploy job below already does.
           git commit -m "Refresh snapshot [skip ci]"
           git pull --rebase
           git push

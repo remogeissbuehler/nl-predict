@@ -1,15 +1,15 @@
 # NL Predict
 
-[![Refresh and deploy](https://github.com/andyscanzio/nl-predict/actions/workflows/refresh-and-deploy.yml/badge.svg?branch=main)](https://github.com/andyscanzio/nl-predict/actions/workflows/refresh-and-deploy.yml)
-[![Test](https://github.com/andyscanzio/nl-predict/actions/workflows/test.yml/badge.svg)](https://github.com/andyscanzio/nl-predict/actions/workflows/test.yml)
-[![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fandyscanzio.github.io%2Fnl-predict%2Fcoverage.json)](https://andyscanzio.github.io/nl-predict/coverage.json)
-[![Snapshot](https://img.shields.io/github/last-commit/andyscanzio/nl-predict/main?path=data%2Fgames.json&label=snapshot)](data/games.json)
-[![Live site](https://img.shields.io/badge/live-github.io-blue)](https://andyscanzio.github.io/nl-predict/)
+[![Refresh and deploy](https://github.com/remogeissbuehler/nl-predict/actions/workflows/refresh-and-deploy.yml/badge.svg?branch=main)](https://github.com/remogeissbuehler/nl-predict/actions/workflows/refresh-and-deploy.yml)
+[![Test](https://github.com/remogeissbuehler/nl-predict/actions/workflows/test.yml/badge.svg)](https://github.com/remogeissbuehler/nl-predict/actions/workflows/test.yml)
+[![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fremogeissbuehler.github.io%2Fnl-predict%2Fcoverage.json)](https://remogeissbuehler.github.io/nl-predict/coverage.json)
+[![Snapshot](https://img.shields.io/github/last-commit/remogeissbuehler/nl-predict/main?path=data%2Fgames.json&label=snapshot)](data/games.json)
+[![Live site](https://img.shields.io/badge/live-github.io-blue)](https://remogeissbuehler.github.io/nl-predict/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow)](LICENSE)
 
 Projects the final Regular Season standings of the Swiss ice hockey National League.
 
-**Live site: <https://andyscanzio.github.io/nl-predict/>**
+**Live site: <https://remogeissbuehler.github.io/nl-predict/>**
 
 The page shows a Projected Table for the current Season, each team's chances of finishing in the playoff, play-in and elimination spots, how those chances have moved over the Season, the Upcoming Games and the Current Table.
 
@@ -87,8 +87,6 @@ docs/adr/       architecture decision records
 Each deploy also runs the tests with coverage and publishes the result as `coverage.json` next to the site, which the README's coverage badge reads. Pushes that touch only tests don't deploy, so the badge catches up at the next deploy.
 
 The page shows when the snapshot was last changed.
-
-Visits are counted with [GoatCounter](https://www.goatcounter.com/), without cookies or personal data. To keep your own browser out of the counts, open <https://andyscanzio.github.io/nl-predict/#toggle-goatcounter> once.
 
 ## Disclaimer
 
