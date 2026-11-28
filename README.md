@@ -1,15 +1,15 @@
 # NL Predict
 
-[![Refresh and deploy](https://github.com/andyscanzio/nl-predict/actions/workflows/refresh-and-deploy.yml/badge.svg?branch=main)](https://github.com/andyscanzio/nl-predict/actions/workflows/refresh-and-deploy.yml)
-[![Test](https://github.com/andyscanzio/nl-predict/actions/workflows/test.yml/badge.svg)](https://github.com/andyscanzio/nl-predict/actions/workflows/test.yml)
-[![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fandyscanzio.github.io%2Fnl-predict%2Fcoverage.json)](https://andyscanzio.github.io/nl-predict/coverage.json)
-[![Snapshot](https://img.shields.io/github/last-commit/andyscanzio/nl-predict/main?path=data%2Fgames.json&label=snapshot)](data/games.json)
-[![Live site](https://img.shields.io/badge/live-github.io-blue)](https://andyscanzio.github.io/nl-predict/)
+[![Refresh and deploy](https://github.com/remogeissbuehler/nl-predict/actions/workflows/refresh-and-deploy.yml/badge.svg?branch=main)](https://github.com/remogeissbuehler/nl-predict/actions/workflows/refresh-and-deploy.yml)
+[![Test](https://github.com/remogeissbuehler/nl-predict/actions/workflows/test.yml/badge.svg)](https://github.com/remogeissbuehler/nl-predict/actions/workflows/test.yml)
+[![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fremogeissbuehler.github.io%2Fnl-predict%2Fcoverage.json)](https://remogeissbuehler.github.io/nl-predict/coverage.json)
+[![Snapshot](https://img.shields.io/github/last-commit/remogeissbuehler/nl-predict/main?path=data%2Fgames.json&label=snapshot)](data/games.json)
+[![Live site](https://img.shields.io/badge/live-github.io-blue)](https://remogeissbuehler.github.io/nl-predict/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow)](LICENSE)
 
 Projects the final Regular Season standings of the Swiss ice hockey National League.
 
-**Live site: <https://andyscanzio.github.io/nl-predict/>**
+**Live site: <https://remogeissbuehler.github.io/nl-predict/>**
 
 The page shows a Projected Table for the current Season, each team's chances of finishing in the playoff, play-in and elimination spots, how those chances have moved over the Season, the Upcoming Games and the Current Table.
 
@@ -32,7 +32,7 @@ The exact terms are defined in [CONTEXT.md](CONTEXT.md); the design decisions be
 
 ## How it works
 
-- **Data.** The only source for results is the unofficial SIHF data API, which a browser cannot call directly (no CORS). A scheduled GitHub Action fetches the Season into [`data/games.json`](data/games.json) and commits it ([ADR 0001](docs/adr/0001-build-time-data-snapshot.md)).
+- **Data.** Results come from the SIHF Game Center schedule export (one CSV per Season), which a browser cannot fetch directly (no CORS). A scheduled GitHub Action fetches the Season into [`data/games.json`](data/games.json) and commits it ([ADR 0001](docs/adr/0001-build-time-data-snapshot.md)).
 - **Projection.** The page is static. It loads the snapshot and projects the live table in the browser.
 - **Projection History.** Replaying the Season for the history charts is too slow for phones, so it is computed during the Vite build and shipped as precomputed data ([ADR 0003](docs/adr/0003-projection-history-recomputed-at-build-time.md)). It is cached in `.cache/` in dev.
 
@@ -69,7 +69,7 @@ npm run study:matchup                     # Matchup Model shrinkage variants (le
 
 ```
 src/domain/     projection models, Season Simulation, Back-Test, tables
-src/snapshot/   turning SIHF API responses into a snapshot
+src/snapshot/   turning the SIHF schedule export into a snapshot
 src/ui/         Preact page
 scripts/        snapshot, backtest and study CLIs, build-time Projection History plugin
 data/           the committed Games snapshot
@@ -88,10 +88,8 @@ Each deploy also runs the tests with coverage and publishes the result as `cover
 
 The page shows when the snapshot was last changed.
 
-Visits are counted with [GoatCounter](https://www.goatcounter.com/), without cookies or personal data. To keep your own browser out of the counts, open <https://andyscanzio.github.io/nl-predict/#toggle-goatcounter> once.
-
 ## Disclaimer
 
-A hobby project, not affiliated with the National League or the SIHF. Results data comes from the unofficial SIHF data API.
+A hobby project, not affiliated with the National League or the SIHF. Results data comes from the SIHF Game Center schedule export.
 
 The code is released under the [MIT License](LICENSE). The Games data in `data/` comes from SIHF and is not covered by it.

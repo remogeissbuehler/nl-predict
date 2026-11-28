@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "snapshotAt": "2026-11-23T02:18:08.985Z",
+ "snapshotAt": "2026-11-27T00:07:38.617Z",
  "teams": [
   {
    "id": 102128,
@@ -1483,12 +1483,6 @@
    }
   },
   {
-   "id": "20271105000070",
-   "startsAt": "2026-11-11T19:45:00+01:00",
-   "homeTeamId": 101144,
-   "awayTeamId": 101152
-  },
-  {
    "id": "20271105000135",
    "startsAt": "2026-11-12T20:00:00+01:00",
    "homeTeamId": 102128,
@@ -1789,55 +1783,100 @@
    "id": "20271105000162",
    "startsAt": "2026-11-24T19:45:00+01:00",
    "homeTeamId": 102126,
-   "awayTeamId": 101152
+   "awayTeamId": 101152,
+   "result": {
+    "homeGoals": 3,
+    "awayGoals": 2,
+    "decision": "regulation"
+   }
   },
   {
    "id": "20271105000163",
    "startsAt": "2026-11-24T19:45:00+01:00",
    "homeTeamId": 101151,
-   "awayTeamId": 103140
+   "awayTeamId": 103140,
+   "result": {
+    "homeGoals": 2,
+    "awayGoals": 4,
+    "decision": "regulation"
+   }
   },
   {
    "id": "20271105000164",
    "startsAt": "2026-11-24T19:45:00+01:00",
    "homeTeamId": 103138,
-   "awayTeamId": 101139
+   "awayTeamId": 101139,
+   "result": {
+    "homeGoals": 1,
+    "awayGoals": 5,
+    "decision": "regulation"
+   }
   },
   {
    "id": "20271105000165",
    "startsAt": "2026-11-24T19:45:00+01:00",
    "homeTeamId": 103141,
-   "awayTeamId": 101060
+   "awayTeamId": 101060,
+   "result": {
+    "homeGoals": 4,
+    "awayGoals": 3,
+    "decision": "SO"
+   }
   },
   {
    "id": "20271105000166",
    "startsAt": "2026-11-24T19:45:00+01:00",
    "homeTeamId": 101150,
-   "awayTeamId": 102128
+   "awayTeamId": 102128,
+   "result": {
+    "homeGoals": 3,
+    "awayGoals": 6,
+    "decision": "regulation"
+   }
   },
   {
    "id": "20271105000167",
    "startsAt": "2026-11-24T19:45:00+01:00",
    "homeTeamId": 102127,
-   "awayTeamId": 103144
+   "awayTeamId": 103144,
+   "result": {
+    "homeGoals": 4,
+    "awayGoals": 2,
+    "decision": "regulation"
+   }
   },
   {
    "id": "20271105000168",
    "startsAt": "2026-11-24T19:45:00+01:00",
    "homeTeamId": 101144,
-   "awayTeamId": 101149
+   "awayTeamId": 101149,
+   "result": {
+    "homeGoals": 3,
+    "awayGoals": 1,
+    "decision": "regulation"
+   }
   },
   {
    "id": "20271105000169",
    "startsAt": "2026-11-26T19:45:00+01:00",
    "homeTeamId": 103144,
-   "awayTeamId": 102128
+   "awayTeamId": 102128,
+   "result": {
+    "homeGoals": 4,
+    "awayGoals": 3,
+    "decision": "OT"
+   }
   },
   {
    "id": "20271105000172",
    "startsAt": "2026-11-26T19:45:00+01:00",
    "homeTeamId": 103138,
-   "awayTeamId": 101144
+   "awayTeamId": 101144,
+   "result": {
+    "homeGoals": 1,
+    "awayGoals": 3,
+    "decision": "regulation"
+   }
   },
   {
    "id": "20271105000170",
@@ -2036,12 +2075,6 @@
    "startsAt": "2026-12-16T19:45:00+01:00",
    "homeTeamId": 101149,
    "awayTeamId": 101060
-  },
-  {
-   "id": "20271105000202",
-   "startsAt": "2026-12-16T19:45:00+01:00",
-   "homeTeamId": 103141,
-   "awayTeamId": 103138
   },
   {
    "id": "20271105000203",
@@ -2410,6 +2443,12 @@
    "awayTeamId": 102128
   },
   {
+   "id": "20271105000202",
+   "startsAt": "2027-01-13T19:45:00+01:00",
+   "homeTeamId": 103141,
+   "awayTeamId": 103138
+  },
+  {
    "id": "20271105000265",
    "startsAt": "2027-01-14T20:00:00+01:00",
    "homeTeamId": 101060,
@@ -2452,12 +2491,6 @@
    "awayTeamId": 103140
   },
   {
-   "id": "20271105000268",
-   "startsAt": "2027-01-16T19:45:00+01:00",
-   "homeTeamId": 102126,
-   "awayTeamId": 101060
-  },
-  {
    "id": "20271105000269",
    "startsAt": "2027-01-16T19:45:00+01:00",
    "homeTeamId": 102128,
@@ -2480,6 +2513,12 @@
    "startsAt": "2027-01-16T19:45:00+01:00",
    "homeTeamId": 101144,
    "awayTeamId": 101151
+  },
+  {
+   "id": "20271105000268",
+   "startsAt": "2027-01-17T14:00:00+01:00",
+   "homeTeamId": 102126,
+   "awayTeamId": 101060
   },
   {
    "id": "20271105000272",

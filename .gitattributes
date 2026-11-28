@@ -1,0 +1,2 @@
+# Recorded SIHF export, kept byte for byte (byte order mark, CRLF line ends).
+src/snapshot/__fixtures__/*.csv -text
