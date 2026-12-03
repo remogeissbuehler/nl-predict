@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "snapshotAt": "2026-12-03T06:48:41.348Z",
+ "snapshotAt": "2026-12-03T21:14:11.338Z",
  "teams": [
   {
    "id": 102128,
@@ -2036,7 +2036,12 @@
    "id": "20271105000189",
    "startsAt": "2026-12-03T19:45:00+01:00",
    "homeTeamId": 101144,
-   "awayTeamId": 103144
+   "awayTeamId": 103144,
+   "result": {
+    "homeGoals": 2,
+    "awayGoals": 3,
+    "decision": "OT"
+   }
   },
   {
    "id": "20271105000185",
