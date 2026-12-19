@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "snapshotAt": "2026-12-18T22:02:30.119Z",
+ "snapshotAt": "2026-12-19T22:58:28.474Z",
  "teams": [
   {
    "id": 102128,
@@ -2333,43 +2333,78 @@
    "id": "20271105000211",
    "startsAt": "2026-12-19T19:45:00+01:00",
    "homeTeamId": 101152,
-   "awayTeamId": 101139
+   "awayTeamId": 101139,
+   "result": {
+    "homeGoals": 6,
+    "awayGoals": 5,
+    "decision": "OT"
+   }
   },
   {
    "id": "20271105000212",
    "startsAt": "2026-12-19T19:45:00+01:00",
    "homeTeamId": 102126,
-   "awayTeamId": 103144
+   "awayTeamId": 103144,
+   "result": {
+    "homeGoals": 5,
+    "awayGoals": 3,
+    "decision": "regulation"
+   }
   },
   {
    "id": "20271105000213",
    "startsAt": "2026-12-19T19:45:00+01:00",
    "homeTeamId": 101151,
-   "awayTeamId": 101060
+   "awayTeamId": 101060,
+   "result": {
+    "homeGoals": 3,
+    "awayGoals": 2,
+    "decision": "SO"
+   }
   },
   {
    "id": "20271105000214",
    "startsAt": "2026-12-19T19:45:00+01:00",
    "homeTeamId": 103140,
-   "awayTeamId": 103138
+   "awayTeamId": 103138,
+   "result": {
+    "homeGoals": 2,
+    "awayGoals": 1,
+    "decision": "regulation"
+   }
   },
   {
    "id": "20271105000215",
    "startsAt": "2026-12-19T19:45:00+01:00",
    "homeTeamId": 101149,
-   "awayTeamId": 102128
-  },
-  {
-   "id": "20271105000216",
-   "startsAt": "2026-12-19T19:45:00+01:00",
-   "homeTeamId": 103141,
-   "awayTeamId": 101150
+   "awayTeamId": 102128,
+   "result": {
+    "homeGoals": 6,
+    "awayGoals": 3,
+    "decision": "regulation"
+   }
   },
   {
    "id": "20271105000217",
    "startsAt": "2026-12-19T19:45:00+01:00",
    "homeTeamId": 101144,
-   "awayTeamId": 102127
+   "awayTeamId": 102127,
+   "result": {
+    "homeGoals": 4,
+    "awayGoals": 2,
+    "decision": "regulation"
+   }
+  },
+  {
+   "id": "20271105000216",
+   "startsAt": "2026-12-19T19:55:00+01:00",
+   "homeTeamId": 103141,
+   "awayTeamId": 101150,
+   "result": {
+    "homeGoals": 5,
+    "awayGoals": 2,
+    "decision": "regulation"
+   }
   },
   {
    "id": "20271105000221",
